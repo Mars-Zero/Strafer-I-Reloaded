@@ -37,7 +37,7 @@ public class GreenfootImage {
     }
 
     /** One line of text, `size` pixels high. */
-    public GreenfootImage(String text, int size, Color front, Color back) { this(text, size, front, back, null); }
+    public GreenfootImage(String text, int size, Color front, Color back) { this(Greenfoot.translated(text), size, front, back, null); }
 
     public GreenfootImage(String text, int size, Color front, Color back, Color outline) {
         this(Letters.width(text, size, outline != null), Letters.height(size, outline != null));

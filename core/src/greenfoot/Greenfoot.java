@@ -43,6 +43,13 @@ public class Greenfoot {
     public static void start() { }
     public static void stop() { onStop.run(); }
 
+    // ---------------------------------------------------------------- the translation
+    private static java.util.function.UnaryOperator<String> words;
+    /** Gives every text the game shows to this function first, and uses the English pictures. null: as in the original. */
+    public static void translate(java.util.function.UnaryOperator<String> f) { words = f; }
+    static boolean isTranslated() { return words != null; }
+    static String translated(String text) { return words == null || text == null ? text : words.apply(text); }
+
     // ---------------------------------------------------------------- what the launcher uses
     public static void onStop(Runnable r) { onStop = r; }
     public static boolean keyDown(int code) { String k = names.get(code); if (k != null) press(k); return k != null; }

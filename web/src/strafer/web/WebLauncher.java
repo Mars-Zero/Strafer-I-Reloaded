@@ -14,8 +14,12 @@ public class WebLauncher {
         config.height = 0;
         config.storagePrefix = "strafer-1-";
         config.localStoragePrefix = "strafer-1";
-        new WebApplication(new StraferGame(touch(), true, WebLauncher::leave), config);
+        new WebApplication(new StraferGame(romanian(), touch(), true, WebLauncher::leave), config);
     }
+
+    /** The address with ?lang=ro shows the original texts. */
+    @JSBody(script = "return /[?&]lang=ro\\b/.test(location.search);")
+    private static native boolean romanian();
 
     @JSBody(script = "return matchMedia('(pointer: coarse)').matches || /[?&]touch\\b/.test(location.search);")
     private static native boolean touch();

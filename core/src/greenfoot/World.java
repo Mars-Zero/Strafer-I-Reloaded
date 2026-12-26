@@ -62,6 +62,7 @@ public abstract class World {
     }
 
     public void showText(String text, int x, int y) {
+        text = Greenfoot.translated(text);
         long key = (long) x << 32 | y;
         if (text == null || text.isEmpty()) { texts.remove(key); return; }
         Text t = texts.get(key);

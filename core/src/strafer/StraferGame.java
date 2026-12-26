@@ -18,7 +18,7 @@ public class StraferGame extends ApplicationAdapter {
     public static final int WIDTH = 1200, HEIGHT = 600;
     private static final float STEP = Ceas.PAS / 1000;
 
-    private final boolean touch, waitForClick;
+    private final boolean romanian, touch, waitForClick;
     private final Runnable exit;
     private SpriteBatch batch;
     private FrameBuffer screen;
@@ -27,11 +27,12 @@ public class StraferGame extends ApplicationAdapter {
     private float owed = 0, x, y, scale;
 
     /**
+     * @param romanian     the original texts instead of the English ones
      * @param touch        show buttons on the screen
      * @param waitForClick no sound before the first key or click (browsers block it)
      * @param exit         what the game's own Exit button does
      */
-    public StraferGame(boolean touch, boolean waitForClick, Runnable exit) { this.touch = touch; this.waitForClick = waitForClick; this.exit = exit; }
+    public StraferGame(boolean romanian, boolean touch, boolean waitForClick, Runnable exit) { this.romanian = romanian; this.touch = touch; this.waitForClick = waitForClick; this.exit = exit; }
 
     @Override public void create() {
         batch = new SpriteBatch();
@@ -41,6 +42,7 @@ public class StraferGame extends ApplicationAdapter {
         window = new OrthographicCamera();
         if (touch) pads = new TouchPads();
         GreenfootSound.allowed = !waitForClick;
+        Greenfoot.translate(romanian ? null : English::translate);
         Greenfoot.onStop(exit);
         Gdx.input.setInputProcessor(new Keys());
         resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());

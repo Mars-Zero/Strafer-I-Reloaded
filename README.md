@@ -8,9 +8,9 @@ This is Strafer, the first one: the small game that Razvan Tudosie and [Mihai St
 
 Greenfoot games only run where Java and Greenfoot do. So, like its bigger brother, Strafer was moved to [libGDX](https://libgdx.com/), and it now runs on Windows, Linux and macOS, and in the browser on computers and phones.
 
-Unlike its bigger brother, nothing was added. **This is a direct port of the classic game**: the same levels, pictures, sounds and Romanian text, the same speed, even the same bugs. The game's own code is almost untouched. What changed is what stands under it: a small replacement for the Greenfoot library, written for this port.
+Unlike its bigger brother, nothing was added. **This is a direct port of the classic game**: the same levels, pictures and sounds, the same speed, even the same bugs. Only the text is new: the original is in Romanian, and this version is in English. The game's own code is almost untouched. What changed is what stands under it: a small replacement for the Greenfoot library, written for this port.
 
-**[Play it in the browser](https://mars-zero.dedyn.io/strafer1/)**
+**[Play it in the browser](https://mars-zero.dedyn.io/strafer1/)**, or [in Romanian](https://mars-zero.dedyn.io/strafer1/?lang=ro), as it was.
 
 # The Competition
 
@@ -63,7 +63,7 @@ In the ship, the arrows also steer, and space alone fires.
 
 # Graphics / Sound
 
-Everything comes from the original project. The animated GIFs were unpacked into frames and the long WAV files became MP3s, so the whole game is a download of under 4 MB in the browser.
+Everything comes from the original project, except the English text, which is written in a similar font. The animated GIFs were unpacked into frames and the long WAV files became MP3s, so the whole game is a download of about 4 MB in the browser.
 
 # Saves
 
@@ -88,6 +88,8 @@ You need a JDK, version 17 or newer. On Windows write `gradlew` instead of `./gr
 ./gradlew :web:site         # web/build/site, a folder for any web server
 ```
 
+For the Romanian text on a computer: `java -jar strafer.jar ro`.
+
 The browser version needs a web server; opening `index.html` from the disk does not work. To try it: `python -m http.server -d web/build/site`, then http://localhost:8000.
 
 # How It Works
@@ -98,6 +100,7 @@ The browser version needs a web server; opening `index.html` from the disk does 
 | `core/src/greenfoot` | the replacement for Greenfoot: `World`, `Actor`, `GreenfootImage`, `GreenfootSound` and the rest |
 | `desktop`, `web` | the launchers. The browser version is made with [gdx-teavm](https://github.com/xpenatan/gdx-teavm) |
 | `assets` | pictures and sounds, made from `STRAFER.gfar` by `tools/convert_assets.py` |
+| `tools/english.py`, `core/src/strafer/English.java` | the translation: text in pictures, and text in the code |
 | `STRAFER.gfar` | the original project, opens in Greenfoot |
 
 The `greenfoot` package only has what Strafer uses, but it follows Greenfoot's rules: whole-number positions, turned collision boxes, actors that act and are drawn in the order they were added. It is a good start for porting another Greenfoot game.
@@ -110,4 +113,4 @@ The original game, made in Greenfoot:
 
 The libGDX port is in this repository, by Razvan Tudosie.
 
-`GifImage` follows the class of the same name by Michael Berry and Neil Brown, from the Greenfoot library. The text on the screen uses Liberation Sans (SIL Open Font License).
+`GifImage` follows the class of the same name by Michael Berry and Neil Brown, from the Greenfoot library. The text on the screen uses Liberation Sans (SIL Open Font License), and the English pictures use monogram by Vinícius Menézio (CC0).

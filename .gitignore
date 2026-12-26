@@ -12,3 +12,4 @@ build/
 # Get them from https://www.greenfoot.org/download
 Greenfoot-*.jar
 Greenfoot-*.zip
+__pycache__/

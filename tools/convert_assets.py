@@ -5,11 +5,12 @@
     python tools/convert_assets.py STRAFER.gfar
 
 Animated GIFs become strips of frames, or one file per frame when they are big. images/index.txt lists every picture:
-name|width|height|columns|delays in ms|files. Only pictures and sounds that the game's code mentions are taken.
+name|width|height|columns|delays in ms|files. Pictures with Romanian text are there twice, the English one as en:name. Only pictures and sounds that the game's code mentions are taken.
 """
 import io, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
+from english import english
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT, SND, FNT = ROOT / "assets/images", ROOT / "assets/sounds", ROOT / "assets/fonts"
@@ -29,16 +30,9 @@ def save(im, name):
         p.save(OUT / name, optimize=True, transparency=bytes(c[3] for c in flat))
     else: im.save(OUT / name, optimize=True)
 
-lines, total = [], 0
-for info in sorted(z.infolist(), key=lambda i: i.filename):
-    m = re.search(r"/images/([^/]+)$", info.filename)
-    if not m or not used(m[1]): continue
-    name, im = m[1], Image.open(io.BytesIO(z.read(info)))
-    frames, delays = [], []
-    for f in ImageSequence.Iterator(im):
-        a = f.convert("RGBA"); a = Image.composite(a, Image.new("RGBA", a.size), a.getchannel("A").point(lambda v: 255 if v else 0))
-        frames.append(a); delays.append(int(f.info.get("duration", 100)) or 100)
-    w, h = im.size
+lines = []
+def add(name, frames, delays):
+    w, h = frames[0].size
     base = re.sub(r"[^A-Za-z0-9_-]", "_", name.rsplit(".", 1)[0]) + ("_gif" if name.endswith(".gif") else "")
     if len(frames) > 1 and w * h > 300000:
         columns, files, seen = 1, [], {}
@@ -52,6 +46,17 @@ for info in sorted(z.infolist(), key=lambda i: i.filename):
         for i, f in enumerate(frames): strip.paste(f, (i % columns * w, i // columns * h))
         files = [base + ".png"]; save(strip, files[0])
     lines.append("|".join([name, str(w), str(h), str(columns), ",".join(map(str, delays)), ",".join(files)]))
+for info in sorted(z.infolist(), key=lambda i: i.filename):
+    m = re.search(r"/images/([^/]+)$", info.filename)
+    if not m or not used(m[1]): continue
+    name, im = m[1], Image.open(io.BytesIO(z.read(info)))
+    frames, delays = [], []
+    for f in ImageSequence.Iterator(im):
+        a = f.convert("RGBA"); a = Image.composite(a, Image.new("RGBA", a.size), a.getchannel("A").point(lambda v: 255 if v else 0))
+        frames.append(a); delays.append(int(f.info.get("duration", 100)) or 100)
+    add(name, frames, delays)
+    translated = english(name, frames)
+    if translated: add("en:" + name, translated, delays if len(translated) == len(frames) else delays[:1])
 (OUT / "index.txt").write_text("\n".join(lines) + "\n", "utf-8")
 
 for info in z.infolist():

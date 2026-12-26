@@ -33,7 +33,8 @@ public final class Anim {
                 all.put(f[0], new Anim(f));
             }
         }
-        Anim a = all.get(name);
+        Anim a = Greenfoot.isTranslated() ? all.get("en:" + name) : null;   // pictures with text have an English version
+        if (a == null) a = all.get(name);
         if (a == null) throw new IllegalArgumentException("No such picture: " + name + ". Run tools/convert_assets.py after adding one.");
         return a;
     }
