@@ -1,0 +1,25 @@
+plugins {
+    id 'com.github.xpenatan.gdx-teavm' version '1.7.1'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+}
+
+gdxTeaVM {
+    assets.from(rootProject.file('assets'))
+    webDefaults {
+        mainClass = 'strafer.web.WebLauncher'
+        generateIndexHtml = false          // the page is web/page/index.html
+    }
+    js { }
+}
+
+// the finished website: web/build/site
+tasks.register('site', Sync) {
+    dependsOn 'gdx_teavm_web_js_build'
+    from('build/dist/js/webapp') { exclude 'WEB-INF/**', 'index.html', 'assets/startup-logo.png' }
+    from 'page'
+    into 'build/site'
+}

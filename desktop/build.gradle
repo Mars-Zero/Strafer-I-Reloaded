@@ -1,0 +1,23 @@
+apply plugin: 'application'
+
+sourceSets.main.resources.srcDirs = ['../assets']
+application { mainClass = 'strafer.desktop.DesktopLauncher' }
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+run { if (org.gradle.internal.os.OperatingSystem.current().isMacOsX()) jvmArgs '-XstartOnFirstThread' }
+
+// one file that runs with a double click: desktop/build/libs/strafer.jar
+tasks.register('dist', Jar) {
+    archiveFileName = 'strafer.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest { attributes 'Main-Class': application.mainClass.get() }
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    with jar
+}

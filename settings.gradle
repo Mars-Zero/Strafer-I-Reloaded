@@ -1,0 +1,7 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+rootProject.name = 'strafer-1-reloaded'
+include 'core', 'desktop', 'web'

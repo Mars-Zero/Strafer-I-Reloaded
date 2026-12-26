@@ -1,0 +1,14 @@
+# built files
+.gradle/
+build/
+*.class
+
+# editors
+.idea/
+.vscode/
+*.iml
+
+# The Greenfoot downloads are only needed to open STRAFER.gfar, and GitHub refuses files over 100 MB.
+# Get them from https://www.greenfoot.org/download
+Greenfoot-*.jar
+Greenfoot-*.zip

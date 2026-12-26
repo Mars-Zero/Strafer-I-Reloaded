@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Strafer</title>
+    <link rel="icon" href="icon.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+      body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font: 16px/1.4 system-ui, sans-serif; }
+      canvas { display: block; position: fixed; inset: 0; outline: 0; }
+      #back { position: fixed; z-index: 1; top: 0; left: 50%; transform: translateX(-50%); padding: 6px 16px 8px; border-radius: 0 0 8px 8px; background: #101a26; color: #d7e3e6; text-decoration: none; opacity: 0; transition: opacity 0.3s; }
+      .show #back, #back:focus-visible { opacity: 0.85; }
+      #turn { display: none; position: fixed; z-index: 1; left: 0; right: 0; top: calc(50% + 28vw); text-align: center; color: #45f3c5; }
+      @media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } }
+      @media (prefers-reduced-motion: reduce) { #back { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <a id="back" href="../">Back</a>
+    <p id="turn">Turn your phone sideways to play.</p>
+    <script src="app.js"></script>
+    <script>
+      // The link shows for a moment when the mouse moves to the top, or at the start on a phone.
+      const back = document.getElementById("back");
+      let hide;
+      const show = () => { document.body.classList.add("show"); clearTimeout(hide); hide = setTimeout(() => document.body.classList.remove("show"), 2500); };
+      addEventListener("mousemove", (e) => { if (e.clientY < 60) show(); });
+      show();
+      // The Exit button in the game's menu does the same.
+      window.straferExit = () => { location.href = back.href; };
+      addEventListener("contextmenu", (e) => e.preventDefault());
+      main();
+    </script>
+  </body>
+</html>
